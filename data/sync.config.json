@@ -23,6 +23,12 @@
       "empathi-avre": "assets/live/empathi.jpg",
       "messier_catalog_nasa_space_challenge": "assets/live/messier.jpg",
       "f1-driver-sphere-ui": "assets/live/f1.jpg"
+    },
+    "blurbs": {
+      "messier_catalog_nasa_space_challenge": "Deep-zoom sky map of the Messier catalogue",
+      "f1-driver-sphere-ui": "F1 drivers, circuits, results and seasons",
+      "EduMateAI": "Turns any text into notes and summaries",
+      "StreetSync2.0_GridLock_Round2": "Traffic-impact forecaster for city events"
     }
   },
   "titles": {

@@ -320,6 +320,11 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthYear = (iso) => { const d = new Date(iso); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+// one short line for a card: the first sentence only, cut at a word if it still runs long
+const brief = (text, max = 90) => {
+  const first = String(text || "").split(/(?<=[.!?])\s+/)[0].replace(/\.$/, "");
+  return first.length > max ? first.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : first;
+};
 
 /* ---------- Role facts: wording that depends on whether a job is current ----------
    A résumé job dated "… – Present" is current; one with an end date is finished. Every element
@@ -390,8 +395,8 @@ const renderSlider = async (repos) => {
   const cards = queue.map((repo, i) => {
     const r = { ...repo, title: config.titles?.[repo.name] || repo.title };
     const img = cfg.images?.[r.name];
-    const text = r.tagline || r.summary || r.description || "Fresh on GitHub — the write-up is on its way.";
-    const short = text.length > 150 ? text.slice(0, 147).replace(/\s+\S*$/, "") + "…" : text;
+    // slider.blurbs in data/sync.config.json sets the line by hand; otherwise the first sentence of what GitHub or the résumé says
+    const short = cfg.blurbs?.[r.name] || brief(r.tagline || r.summary || r.description || "Fresh on GitHub");
     const media = img
       ? `<img src="${esc(img)}" alt="${esc(r.title)} homepage" loading="lazy" />`
       : `<span class="pslide__cover" aria-hidden="true"><b>${esc(r.title.split(/\s+/)[0])}</b></span>`;

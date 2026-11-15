@@ -19,6 +19,11 @@
   const words = (s) => (s || "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
   const here = location.pathname.split("/").pop() || "index.html";
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  // one short line for a card: the first sentence only, cut at a word if it still runs long
+  const brief = (text, max = 90) => {
+    const first = String(text || "").split(/[.!?]\s+/)[0].replace(/\.$/, "");
+    return first.length > max ? first.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : first;
+  };
 
   const refresh = () => { window.ScrollTrigger?.refresh(); dispatchEvent(new Event("resize")); };
 
@@ -44,7 +49,7 @@
         <article class="ghcard${r.live?.ok ? " has-live" : ""}">
           <div class="ghcard__top"><span>${esc(r.language || "Code")}</span><span>Updated ${month(r.pushedAt)}</span></div>
           <h3 class="ghcard__title">${esc(r.title)}</h3>
-          <p class="ghcard__text">${esc(r.summary || "No write-up yet — the code is on GitHub.")}</p>
+          <p class="ghcard__text">${esc(brief(r.summary) || "Code is on GitHub.")}</p>
           ${r.tech.length ? `<div class="ghcard__tech">${r.tech.slice(0, 6).map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
           <div class="ghcard__links">
             <a href="${esc(r.url)}" target="_blank" rel="noopener" data-cursor="Repo">REPO ${ARROW}</a>
@@ -105,7 +110,7 @@
         const li = document.createElement("li");
         li.className = "panel xp__item";
         li.innerHTML = `<div class="xp__top"><div class="xp__who"><span class="logo-chip mono">${esc(e.org[0])}</span><div><b>${esc(e.role)}</b><span>${esc(e.org)}${e.place ? " · " + esc(e.place) : ""}</span></div></div><span class="xp__n"></span></div>
-          <p class="xp__text">${esc(e.points.join(" "))}</p>
+          <p class="xp__text">${esc(brief(e.points[0], 110))}</p>
           <span class="chip xp__when">${esc(e.when)}</span>`;
         list.prepend(li); // the résumé lists newest first
       });
