@@ -1,7 +1,34 @@
 {
-  "generatedAt": "2026-11-22T10:00:46.235Z",
+  "generatedAt": "2026-11-29T10:45:30.257Z",
   "user": "sanatK24",
   "repos": [
+    {
+      "name": "obscura",
+      "title": "Obscura",
+      "tagline": "",
+      "summary": "",
+      "url": "https://github.com/sanatK24/obscura",
+      "description": "",
+      "homepage": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "topics": [],
+      "readmeSummary": "",
+      "tech": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Vite",
+        "Three.js",
+        "GSAP"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-29T06:59:49Z",
+      "createdAt": "2026-11-29T06:15:19Z",
+      "featured": false,
+      "resumeProject": null,
+      "live": null
+    },
     {
       "name": "TradeFlow",
       "title": "TradeFlow",
@@ -90,7 +117,7 @@
         "source": "homepage",
         "ok": true,
         "status": 200,
-        "lastOkAt": "2026-11-22"
+        "lastOkAt": "2026-11-29"
       }
     },
     {
@@ -196,7 +223,7 @@
         "source": "homepage",
         "ok": true,
         "status": 200,
-        "lastOkAt": "2026-11-22"
+        "lastOkAt": "2026-11-29"
       }
     },
     {
@@ -226,7 +253,7 @@
         "source": "homepage",
         "ok": true,
         "status": 200,
-        "lastOkAt": "2026-11-22"
+        "lastOkAt": "2026-11-29"
       }
     },
     {
@@ -261,7 +288,7 @@
         "source": "homepage",
         "ok": true,
         "status": 200,
-        "lastOkAt": "2026-11-22"
+        "lastOkAt": "2026-11-29"
       }
     },
     {
