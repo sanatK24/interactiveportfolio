@@ -1,8 +1,4 @@
-const { createClient } = require('@supabase/supabase-js');
-
-const supabaseUrl = process.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Supabase removed — TODO: wire this callback to your chosen backend.
 
 module.exports = async function handler(req, res) {
   try {
@@ -41,35 +37,9 @@ module.exports = async function handler(req, res) {
 
     const userInfo = await userInfoResponse.json();
 
-    // Get current user from Supabase
-    const { data: { user: supabaseUser }, error: authError } = await supabase.auth.getUser();
-
-    if (authError || !supabaseUser) {
-      throw new Error('No user found in Supabase');
-    }
-
-    // Update or create profile with GitHub token
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .upsert(
-        { 
-          id: supabaseUser.id, 
-          github_token: data.access_token, 
-          github_username: userInfo.login,
-          updated_at: new Date().toISOString() 
-        },
-        { onConflict: 'id' }
-      );
-
-    if (profileError) {
-      console.error('Error updating profile:', profileError);
-      throw profileError;
-    }
-
-    // Redirect back to admin projects page
-    res.writeHead(302, {
-      Location: '/admin/projects',
-    });
+    // Supabase backend removed. TODO: Persist GitHub token to your backend.
+    console.warn('Supabase removed: GitHub callback requires backend wiring.');
+    res.writeHead(302, { Location: '/login' });
     res.end();
   } catch (error) {
     console.error('GitHub callback error:', error);

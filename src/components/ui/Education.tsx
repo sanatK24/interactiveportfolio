@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight } from 'lucide-react';
-import type { Database } from '../../types/supabase';
+import type { Database } from '../../types/backend';
 import { formatMonth } from '../../utils/dateUtils';
 import { useEducation } from '../../hooks/useEducation';
 
@@ -18,7 +18,7 @@ const useBodyScrollLock = (isOpen: boolean) => {
   }, [isOpen]);
 };
 
-const Education: React.FC = () => {
+const Education: FC = () => {
   const { education, loading, error } = useEducation();
   const [selectedEducation, setSelectedEducation] = useState<Database['public']['Tables']['education']['Row'] | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { backend as supabase } from '../lib/backend';
 import { useFileUpload } from '../hooks/useFileUpload';
 import { Editor } from '@tinymce/tinymce-react';
-import type { Database } from '../types/supabase';
+import type { Database } from '../types/backend';
 
 type BlogPostInsert = Database['public']['Tables']['blog_posts']['Insert'];
 
@@ -187,7 +187,7 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({ onSuccess }) => {
               bullist numlist outdent indent | removeformat | help'
           }}
           value={formData.content}
-          onEditorChange={(content) => setFormData({ ...formData, content })}
+          onEditorChange={(content: string) => setFormData({ ...formData, content })}
         />
       </div>
 

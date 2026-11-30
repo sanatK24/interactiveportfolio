@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
-
-type Project = Database['public']['Tables']['projects']['Row'];
+import { backend as supabase } from '../lib/backend';
+// Supabase types removed; Database typings were generated. Use 'any' for now.
+type Project = any;
 
 export function useProjects() {
   const [projects, setProjects] = useState<Project[]>([]);

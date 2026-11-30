@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, FC } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Loader } from 'lucide-react';
 import ProjectCard from '../components/ui/ProjectCard';
@@ -6,7 +6,7 @@ import ProjectPreview from '../components/ui/ProjectPreview';
 import { useGitHubProjects } from '../hooks/useGitHubProjects';
 import { Project } from '../types';
 
-const Projects: React.FC = () => {
+const Projects: FC = () => {
   const { projects, loading, error } = useGitHubProjects();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);

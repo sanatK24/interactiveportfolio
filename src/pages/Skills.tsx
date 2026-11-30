@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { useState, FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SkillCard from '../components/ui/SkillCard';
 import Certifications from '../components/ui/Certifications';
 import skills, { skillCategories } from '../data/skills';
 import { SkillCategory } from '../types';
 
-const Skills: React.FC = () => {
+const Skills: FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<SkillCategory | 'All'>('All');
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState<'skills' | 'certifications'>('skills');

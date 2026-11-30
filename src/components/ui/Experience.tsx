@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight } from 'lucide-react';
-import type { Database } from '../../types/supabase';
+import type { Database } from '../../types/backend';
 import { formatMonth } from '../../utils/dateUtils';
 import { useExperience } from '../../hooks/useExperience';
 
@@ -18,7 +18,7 @@ const useBodyScrollLock = (isOpen: boolean) => {
   }, [isOpen]);
 };
 
-const Experience: React.FC = () => {
+const Experience: FC = () => {
   const { experience, loading, error } = useExperience();
   const [selectedExperience, setSelectedExperience] = useState<Database['public']['Tables']['experience']['Row'] | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -247,7 +247,7 @@ const Experience: React.FC = () => {
                   <div className="mb-6">
                     <span className="font-medium block mb-2">Skills:</span>
                     <div className="flex flex-wrap gap-2">
-                      {selectedExperience.skills_used.map((skill, index) => (
+                      {selectedExperience.skills_used.map((skill: string, index: number) => (
                         <span
                           key={index}
                           className="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm"
@@ -263,7 +263,7 @@ const Experience: React.FC = () => {
                   <div className="mb-6">
                     <span className="font-medium block mb-2">Related Photos:</span>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                      {selectedExperience.experience_photos.map((url, index) => (
+                      {selectedExperience.experience_photos.map((url: string, index: number) => (
                         <div
                           key={index}
                           className="relative group"

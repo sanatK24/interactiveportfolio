@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
-
-type EducationRow = Database['public']['Tables']['education']['Row'];
+import { backend as supabase } from '../lib/backend';
+type EducationRow = any;
 
 type EducationWithMedia = EducationRow & {
   education_photos_urls?: string[];
@@ -32,7 +30,7 @@ export const useEducation = () => {
 
         // Process each education entry to get file URLs
         const educationWithUrls = await Promise.all(
-          educationData.map(async (edu) => {
+          (educationData as any[]).map(async (edu: any) => {
             // Convert education photos URLs to display URLs
             const educationPhotos = edu.education_photos?.map((url: string) => {
               if (!url) return null;

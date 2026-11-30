@@ -27,7 +27,7 @@ A modern, interactive portfolio website built with React, TypeScript, and Supaba
 - **Frontend**: React 18, TypeScript, Tailwind CSS
 - **State Management**: React Context API
 - **Animations**: Framer Motion
-- **Backend**: Supabase (PostgreSQL + Authentication)
+-- **Backend**: (removed) — replace with your preferred backend
 - **Markdown**: React Markdown with GFM support
 - **Editor**: TinyMCE for rich text editing
 - **Authentication**: Supabase Auth
@@ -57,10 +57,8 @@ npm install
 yarn install
 ```
 
-3. Create a `.env` file in the root directory with the following variables:
+3. Create a `.env` file in the root directory with the following variables (update per your backend):
 ```
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 VITE_GITHUB_CLIENT_ID=your_github_client_id
 VITE_TINYMCE_API_KEY=your_tinymce_api_key
 ```

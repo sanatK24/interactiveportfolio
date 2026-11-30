@@ -1,9 +1,9 @@
-import { parse } from 'url';
-import { supabase } from '../../../lib/supabase';
+declare const process: any;
 
 export default async function handler(req: any, res: any) {
   try {
-    const { code } = parse(req.url, true).query;
+    const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const code = url.searchParams.get('code');
 
     if (!code) {
       throw new Error('No code provided');
@@ -36,29 +36,14 @@ export default async function handler(req: any, res: any) {
     });
 
     const userInfo = await userInfoResponse.json();
+    // Log the GitHub user info for debugging; backend wiring is required to persist tokens.
+    console.log('GitHub user info (callback):', userInfo);
 
-    // Get current user from Supabase
-    const { data: { user: supabaseUser } } = await supabase.auth.getUser();
-
-    if (supabaseUser) {
-      // Update or create profile with GitHub token
-      await supabase
-        .from('profiles')
-        .upsert({
-          id: supabaseUser.id,
-          github_token: data.access_token,
-          github_username: userInfo.login,
-          updated_at: new Date().toISOString(),
-        });
-
-      // Redirect back to admin projects page
-      res.writeHead(302, {
-        Location: '/admin/projects',
-      });
-      res.end();
-    } else {
-      throw new Error('No user found in Supabase');
-    }
+    // Supabase backend removed. TODO: Replace with your chosen backend.
+    // Placeholder behavior: redirect to login with an informative message.
+    console.warn('Supabase removed: GitHub callback needs backend wiring.');
+    res.writeHead(302, { Location: '/login' });
+    res.end();
   } catch (error) {
     console.error('GitHub callback error:', error);
     res.writeHead(302, {

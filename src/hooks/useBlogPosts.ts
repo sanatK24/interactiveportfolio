@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
+import { backend as supabase } from '../lib/backend';
+import type { Database } from '../types/backend';
 
 export type BlogPost = Database['public']['Tables']['blog_posts']['Row'];
 
@@ -92,7 +92,7 @@ export function useBlogPosts() {
       if (error) throw error;
 
       // Generate excerpts for posts that don't have one
-      const postsWithExcerpts = data?.map(post => {
+      const postsWithExcerpts = (data as BlogPost[] | undefined)?.map((post: BlogPost) => {
         if (!post.excerpt) {
           return {
             ...post,

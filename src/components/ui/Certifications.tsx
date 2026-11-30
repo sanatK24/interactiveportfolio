@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import type { Database } from '../../types/supabase';
+import type { Database } from '../../types/backend';
 import { formatMonth } from '../../utils/dateUtils';
 import { useCertifications } from '../../hooks/useCertifications';
 
@@ -28,7 +28,7 @@ const CERTIFICATE_CATEGORIES = [
 
 type CertificateCategory = typeof CERTIFICATE_CATEGORIES[number];
 
-const Certifications: React.FC = () => {
+const Certifications: FC = () => {
   const { certifications, loading, error } = useCertifications();
   const [selectedCategory, setSelectedCategory] = useState<null | CertificateCategory>(null);
   const [selectedCertification, setSelectedCertification] = useState<Database['public']['Tables']['certifications']['Row'] | null>(null);

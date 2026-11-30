@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState, FC } from 'react';
 import { motion } from 'framer-motion';
 import Education from '../components/ui/Education';
 import Experience from '../components/ui/Experience';
 
-const EducationExperience: React.FC = () => {
+const EducationExperience: FC = () => {
   const [activeTab, setActiveTab] = useState<'education' | 'experience'>('education');
 
   return (

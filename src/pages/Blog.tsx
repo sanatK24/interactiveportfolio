@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef, FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useBlogPosts } from '../hooks/useBlogPosts';
 import ReactMarkdown from 'react-markdown';
@@ -39,7 +39,7 @@ interface CustomImageProps {
   className?: string;
 }
 
-const BlogPage: React.FC = () => {
+const BlogPage: FC = () => {
   const { posts, loading, error, sortOrder, setSortOrder } = useBlogPosts();
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);

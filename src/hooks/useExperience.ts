@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
-
-type ExperienceRow = Database['public']['Tables']['experience']['Row'];
+import { backend as supabase } from '../lib/backend';
+type ExperienceRow = any;
 
 export const useExperience = () => {
   const [experience, setExperience] = useState<ExperienceRow[]>([]);

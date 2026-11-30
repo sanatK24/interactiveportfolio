@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
-
-type Tables = Database['public']['Tables'];
-type CertificationsRow = Tables['certifications']['Row'];
+import { backend as supabase } from '../lib/backend';
+type CertificationsRow = any;
 
 export const useCertifications = () => {
   // Using centralized supabase client
@@ -31,7 +28,7 @@ export const useCertifications = () => {
 
         // Process each certification to get file URLs
         const certificationsWithUrls = await Promise.all(
-          certificationsData.map(async (cert) => {
+          (certificationsData as any[]).map(async (cert: any) => {
             // Convert certificate image paths to URLs
             const certificateImages = cert.certificate_images?.map((imagePath: string) => {
               if (!imagePath) return null;

@@ -1,6 +1,9 @@
-import { createClient } from '@supabase/supabase-js';
+// Supabase client intentionally removed.
+// This file no longer depends on '@supabase/supabase-js'.
+// The project now uses `src/lib/backend.ts` as the application-facing backend stub.
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+export const supabase = null as any;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export function createClient() {
+  throw new Error('Supabase client removed. Use src/lib/backend.ts to wire a new backend.');
+}

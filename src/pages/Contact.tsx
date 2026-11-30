@@ -1,5 +1,5 @@
-import { supabase } from '../lib/supabase';
-import type { Database } from '../types/supabase';
+import { backend as supabase } from '../lib/backend';
+type Database = any;
 import { useToast } from '../components/ui/ToastContext';
 import { motion } from 'framer-motion';
 import { Send, Linkedin, Github } from 'lucide-react';
