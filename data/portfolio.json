@@ -1,34 +1,7 @@
 {
-  "generatedAt": "2026-11-29T10:45:30.257Z",
+  "generatedAt": "2026-11-30T11:59:15.362Z",
   "user": "sanatK24",
   "repos": [
-    {
-      "name": "obscura",
-      "title": "Obscura",
-      "tagline": "",
-      "summary": "",
-      "url": "https://github.com/sanatK24/obscura",
-      "description": "",
-      "homepage": "",
-      "defaultBranch": "main",
-      "language": "TypeScript",
-      "topics": [],
-      "readmeSummary": "",
-      "tech": [
-        "TypeScript",
-        "React",
-        "Node.js",
-        "Vite",
-        "Three.js",
-        "GSAP"
-      ],
-      "stars": 0,
-      "pushedAt": "2026-11-29T06:59:49Z",
-      "createdAt": "2026-11-29T06:15:19Z",
-      "featured": false,
-      "resumeProject": null,
-      "live": null
-    },
     {
       "name": "TradeFlow",
       "title": "TradeFlow",
@@ -50,11 +23,63 @@
         "Docker"
       ],
       "stars": 0,
-      "pushedAt": "2026-09-20T03:46:32Z",
+      "pushedAt": "2026-11-30T08:10:39Z",
       "createdAt": "2026-07-02T11:12:42Z",
       "featured": true,
       "resumeProject": "TradeFlow",
       "live": null
+    },
+    {
+      "name": "SIGAI-2025-26-Sanat-Karkhanis",
+      "title": "SIGAI 2025–26",
+      "tagline": "",
+      "summary": "",
+      "url": "https://github.com/sanatK24/SIGAI-2025-26-Sanat-Karkhanis",
+      "description": "",
+      "homepage": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "topics": [],
+      "readmeSummary": "",
+      "tech": [
+        "TypeScript"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-11-30T08:10:35Z",
+      "createdAt": "2026-09-02T14:03:58Z",
+      "featured": false,
+      "resumeProject": null,
+      "live": null
+    },
+    {
+      "name": "f1-driver-sphere-ui",
+      "title": "F1 Analyzer",
+      "tagline": "",
+      "summary": "The F1 Driver Analyzer is a Python application that provides comprehensive information about Formula 1 drivers. This tool allows users to search for drivers by name and view detailed information. The application is…",
+      "url": "https://github.com/sanatK24/f1-driver-sphere-ui",
+      "description": "",
+      "homepage": "https://f1-driver-sphere-ui.vercel.app",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "topics": [],
+      "readmeSummary": "The F1 Driver Analyzer is a Python application that provides comprehensive information about Formula 1 drivers. This tool allows users to search for drivers by name and view detailed information. The application is…",
+      "tech": [
+        "Python",
+        "TypeScript",
+        "HTML"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-30T08:10:05Z",
+      "createdAt": "2025-05-24T19:35:00Z",
+      "featured": true,
+      "resumeProject": null,
+      "live": {
+        "url": "https://f1-driver-sphere-ui.vercel.app",
+        "source": "homepage",
+        "ok": true,
+        "status": 200,
+        "lastOkAt": "2026-11-29"
+      }
     },
     {
       "name": "ai-financial-research-assistant",
@@ -80,10 +105,37 @@
         "FAISS"
       ],
       "stars": 0,
-      "pushedAt": "2026-09-20T03:45:50Z",
+      "pushedAt": "2026-11-30T08:09:53Z",
       "createdAt": "2026-07-02T11:12:00Z",
       "featured": true,
       "resumeProject": "AI Financial Research Assistant",
+      "live": null
+    },
+    {
+      "name": "obscura",
+      "title": "Obscura",
+      "tagline": "",
+      "summary": "",
+      "url": "https://github.com/sanatK24/obscura",
+      "description": "",
+      "homepage": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "topics": [],
+      "readmeSummary": "",
+      "tech": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Vite",
+        "Three.js",
+        "GSAP"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-29T06:59:49Z",
+      "createdAt": "2026-11-29T06:15:19Z",
+      "featured": false,
+      "resumeProject": null,
       "live": null
     },
     {
@@ -119,28 +171,6 @@
         "status": 200,
         "lastOkAt": "2026-11-29"
       }
-    },
-    {
-      "name": "SIGAI-2025-26-Sanat-Karkhanis",
-      "title": "SIGAI 2025–26",
-      "tagline": "",
-      "summary": "",
-      "url": "https://github.com/sanatK24/SIGAI-2025-26-Sanat-Karkhanis",
-      "description": "",
-      "homepage": "",
-      "defaultBranch": "main",
-      "language": "TypeScript",
-      "topics": [],
-      "readmeSummary": "",
-      "tech": [
-        "TypeScript"
-      ],
-      "stars": 1,
-      "pushedAt": "2026-09-02T14:06:05Z",
-      "createdAt": "2026-09-02T14:03:58Z",
-      "featured": false,
-      "resumeProject": null,
-      "live": null
     },
     {
       "name": "StreetSync2.0_GridLock_Round2",
@@ -220,36 +250,6 @@
       "resumeProject": null,
       "live": {
         "url": "https://messier-catalog-nasa-space-challeng.vercel.app",
-        "source": "homepage",
-        "ok": true,
-        "status": 200,
-        "lastOkAt": "2026-11-29"
-      }
-    },
-    {
-      "name": "f1-driver-sphere-ui",
-      "title": "F1 Analyzer",
-      "tagline": "",
-      "summary": "The F1 Driver Analyzer is a Python application that provides comprehensive information about Formula 1 drivers. This tool allows users to search for drivers by name and view detailed information. The application is…",
-      "url": "https://github.com/sanatK24/f1-driver-sphere-ui",
-      "description": "",
-      "homepage": "https://f1-driver-sphere-ui.vercel.app",
-      "defaultBranch": "main",
-      "language": "TypeScript",
-      "topics": [],
-      "readmeSummary": "The F1 Driver Analyzer is a Python application that provides comprehensive information about Formula 1 drivers. This tool allows users to search for drivers by name and view detailed information. The application is…",
-      "tech": [
-        "Python",
-        "TypeScript",
-        "HTML"
-      ],
-      "stars": 0,
-      "pushedAt": "2025-05-25T09:23:10Z",
-      "createdAt": "2025-05-24T19:35:00Z",
-      "featured": true,
-      "resumeProject": null,
-      "live": {
-        "url": "https://f1-driver-sphere-ui.vercel.app",
         "source": "homepage",
         "ok": true,
         "status": 200,
